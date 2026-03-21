@@ -212,3 +212,10 @@ class LogDirection(str, Enum):
     @classmethod
     def all_values(cls):
         return [d.value for d in cls]
+
+
+class UsageSource(str, Enum):
+    """Indicates whether token counts came from the API or text estimation."""
+    API_REPORTED = "api_reported"
+    ESTIMATED = "estimated"
+    PARTIAL = "partial"  # Mix of api_reported and estimated (e.g., interrupted streams)
